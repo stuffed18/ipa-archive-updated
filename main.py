@@ -99,6 +99,69 @@ def remove_wechat_app_ids(filepath: Path) -> int:
         filepath.write_bytes(plistlib.dumps(plist, fmt=plistlib.FMT_BINARY, sort_keys=False))
     return removed
 
+
+# Remove blocked words from newly extracted Info.plist files before metadata is saved.
+BLOCKED_PLIST_WORDS = ('民泰银行',)
+_BLOCKED_XML_PATTERNS = []
+for _w in BLOCKED_PLIST_WORDS:
+    _BLOCKED_XML_PATTERNS.append(re.escape(_w.encode('utf-8')))
+    _BLOCKED_XML_PATTERNS.append(re.escape(''.join(f'&#{ord(c)};' for c in _w).encode('ascii')))
+    _BLOCKED_XML_PATTERNS.append(re.escape(''.join(f'&#x{ord(c):x};' for c in _w).encode('ascii')))
+RE_BLOCKED_PLIST_WORDS_XML = re.compile(b'|'.join(_BLOCKED_XML_PATTERNS), re.IGNORECASE)
+
+
+def remove_blocked_plist_words(filepath: Path) -> int:
+    """Remove exact blocked words (e.g. '民泰银行') from one newly extracted plist."""
+    if not filepath.exists():
+        return 0
+
+    raw = filepath.read_bytes()
+    # XML plists are edited directly so malformed-but-readable metadata remains intact.
+    if raw.lstrip().startswith(b'<'):
+        cleaned, removed = RE_BLOCKED_PLIST_WORDS_XML.subn(b'', raw)
+        if removed:
+            filepath.write_bytes(cleaned)
+        return removed
+
+    try:
+        plist = plistlib.loads(raw)
+    except Exception as exc:
+        print(f'  [WARN] could not sanitize blocked words in plist {filepath}: {exc}', file=stderr)
+        return 0
+
+    removed = 0
+
+    def clean_str(val: str) -> str:
+        nonlocal removed
+        out = val
+        for word in BLOCKED_PLIST_WORDS:
+            count = out.count(word)
+            if count:
+                removed += count
+                out = out.replace(word, '')
+        return out
+
+    def clean(value):
+        if isinstance(value, dict):
+            for key in list(value):
+                item = value[key]
+                if isinstance(item, str):
+                    value[key] = clean_str(item)
+                else:
+                    clean(item)
+        elif isinstance(value, list):
+            for i, item in enumerate(value):
+                if isinstance(item, str):
+                    value[i] = clean_str(item)
+                else:
+                    clean(item)
+
+    clean(plist)
+    if removed:
+        # Preserve binary plist format for binary source files.
+        filepath.write_bytes(plistlib.dumps(plist, fmt=plistlib.FMT_BINARY, sort_keys=False))
+    return removed
+
 def calc_dhash(img_or_path) -> str:
     """ Computes difference hash (dHash) for visual similarity comparison. """
     try:
@@ -841,6 +904,9 @@ def prettify_title(title: str, bundle_id: str, path_name: str) -> str:
     
     if len(pretty) < 2 and bundle_id:
         pretty = str(bundle_id).split('.')[-1].title()
+    for word in BLOCKED_PLIST_WORDS:
+        if word in pretty:
+            pretty = ' '.join(pretty.replace(word, '').split())
     return pretty
 
 class CacheDB:
@@ -1756,6 +1822,9 @@ def _processIpaZip(uid: int, zip, basename, img_path, plist_path, image_only) ->
                 removed_ids = remove_wechat_app_ids(plist_path)
                 if removed_ids:
                     print(f'  [SANITIZED] removed {removed_ids} wx app ID value(s)')
+                removed_words = remove_blocked_plist_words(plist_path)
+                if removed_words:
+                    print(f'  [SANITIZED] removed {removed_words} blocked word occurrence(s)')
                 
                 # Deduplication check: if we already have this app's icon, don't download it again
                 if plist_path.exists():
