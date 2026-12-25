@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>AudioGain</key>
+	<string>1.0</string>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>en</string>
+	<key>CFBundleDisplayName</key>
+	<string>Mandarin</string>
+	<key>CFBundleExecutable</key>
+	<string>PhraseBook1</string>
+	<key>CFBundleIconFile</key>
+	<string>BundleIcon.png</string>
+	<key>CFBundleIdentifier</key>
+	<string>com.lonelyplanet.phrasebook.MAN</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>PhrasebookMAN</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleResourceSpecification</key>
+	<string>ResourceRules.plist</string>
+	<key>CFBundleSignature</key>
+	<string>????</string>
+	<key>CFBundleSupportedPlatforms</key>
+	<array>
+		<string>iPhoneOS</string>
+	</array>
+	<key>CFBundleVersion</key>
+	<string>1.4.1</string>
+	<key>DTPlatformName</key>
+	<string>iphoneos</string>
+	<key>DTSDKName</key>
+	<string>iphoneos2.2.1</string>
+	<key>EnableCustomPhrases</key>
+	<false/>
+	<key>EnableSound</key>
+	<true/>
+	<key>FromLang</key>
+	<string>en</string>
+	<key>LSRequiresIPhoneOS</key>
+	<true/>
+	<key>MinSearchItems</key>
+	<string>15</string>
+	<key>MinimumOSVersion</key>
+	<string>2.2.1</string>
+	<key>PhrasebookLanguage</key>
+	<string>Mandarin</string>
+	<key>ServerURL</key>
+	<string>http://proto.lplabs.com</string>
+	<key>SignerIdentity</key>
+	<string>Apple iPhone OS Application Signing</string>
+	<key>ToLang</key>
+	<string>zh</string>
+	<key>TranslationService</key>
+	<string>Microsoft</string>
+	<key>UIPrerenderedIcon</key>
+	<true/>
+</dict>
+</plist>

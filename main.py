@@ -99,6 +99,69 @@ def remove_wechat_app_ids(filepath: Path) -> int:
         filepath.write_bytes(plistlib.dumps(plist, fmt=plistlib.FMT_BINARY, sort_keys=False))
     return removed
 
+
+# Remove blocked words from newly extracted Info.plist files before metadata is saved.
+BLOCKED_PLIST_WORDS = ('民泰银行',)
+_BLOCKED_XML_PATTERNS = []
+for _w in BLOCKED_PLIST_WORDS:
+    _BLOCKED_XML_PATTERNS.append(re.escape(_w.encode('utf-8')))
+    _BLOCKED_XML_PATTERNS.append(re.escape(''.join(f'&#{ord(c)};' for c in _w).encode('ascii')))
+    _BLOCKED_XML_PATTERNS.append(re.escape(''.join(f'&#x{ord(c):x};' for c in _w).encode('ascii')))
+RE_BLOCKED_PLIST_WORDS_XML = re.compile(b'|'.join(_BLOCKED_XML_PATTERNS), re.IGNORECASE)
+
+
+def remove_blocked_plist_words(filepath: Path) -> int:
+    """Remove exact blocked words (e.g. '民泰银行') from one newly extracted plist."""
+    if not filepath.exists():
+        return 0
+
+    raw = filepath.read_bytes()
+    # XML plists are edited directly so malformed-but-readable metadata remains intact.
+    if raw.lstrip().startswith(b'<'):
+        cleaned, removed = RE_BLOCKED_PLIST_WORDS_XML.subn(b'', raw)
+        if removed:
+            filepath.write_bytes(cleaned)
+        return removed
+
+    try:
+        plist = plistlib.loads(raw)
+    except Exception as exc:
+        print(f'  [WARN] could not sanitize blocked words in plist {filepath}: {exc}', file=stderr)
+        return 0
+
+    removed = 0
+
+    def clean_str(val: str) -> str:
+        nonlocal removed
+        out = val
+        for word in BLOCKED_PLIST_WORDS:
+            count = out.count(word)
+            if count:
+                removed += count
+                out = out.replace(word, '')
+        return out
+
+    def clean(value):
+        if isinstance(value, dict):
+            for key in list(value):
+                item = value[key]
+                if isinstance(item, str):
+                    value[key] = clean_str(item)
+                else:
+                    clean(item)
+        elif isinstance(value, list):
+            for i, item in enumerate(value):
+                if isinstance(item, str):
+                    value[i] = clean_str(item)
+                else:
+                    clean(item)
+
+    clean(plist)
+    if removed:
+        # Preserve binary plist format for binary source files.
+        filepath.write_bytes(plistlib.dumps(plist, fmt=plistlib.FMT_BINARY, sort_keys=False))
+    return removed
+
 def calc_dhash(img_or_path) -> str:
     """ Computes difference hash (dHash) for visual similarity comparison. """
     try:
@@ -532,8 +595,130 @@ def main():
         print("done.")
 
 
+def _base_version(version: str) -> str:
+    """Extract the primary version token (e.g. '9.4.1 (9.4.1.1)' -> '9.4.1')."""
+    return str(version).split(' ')[0].strip().lower() if version else ''
+
+
+def _is_generic_bundle_id(bundle_id: str) -> bool:
+    """Identify synthetic or template bundle IDs that need title verification."""
+    if not bundle_id:
+        return True
+    bl = bundle_id.lower()
+    return bl.startswith(('com.archive.', 'com.yourcompany.', 'com.example.'))
+
+
+def resolve_local_missing_images(
+    DB: 'CacheDB', missing: 'list[int]', valid_img_pks: 'set[int]', *, dry_run: bool = False
+) -> 'tuple[list[tuple[int, int, str]], list[int]]':
+    """
+    Resolve missing image_pks instantly using existing valid icons already in the DB
+    before falling back to network URL extraction.
+    Returns (resolved_list, still_missing_list) where resolved_list contains
+    (missing_img_pk, target_img_pk, match_reason).
+    """
+    if not missing:
+        return [], []
+
+    missing_set = set(missing)
+
+    # Index existing valid rows in one sequential DB pass
+    by_bid_ver_exact = {}   # (bundle_id, version) -> min image_pk
+    by_bid_ver_ci = {}      # (bundle_id.lower(), base_version) -> min image_pk
+    by_bid_title = {}       # (bundle_id.lower(), norm_title) -> min image_pk
+    by_bid_ci = {}          # bundle_id.lower() -> min image_pk
+    by_title_ver = {}       # (norm_title, base_version) -> min image_pk
+
+    def _keep_min(mapping: dict, key, val: int) -> None:
+        prev = mapping.get(key)
+        if prev is None or val < prev:
+            mapping[key] = val
+
+    missing_meta = {}
+    for pk, bid, ver, title, img_pk in DB._db.execute(
+        "SELECT pk, bundle_id, version, title, image_pk FROM idx WHERE done IN (1, 2) AND image_pk IS NOT NULL"
+    ):
+        if img_pk in missing_set:
+            if img_pk not in missing_meta:
+                missing_meta[img_pk] = (bid or '', ver or '', title or '')
+            continue
+        if img_pk not in valid_img_pks:
+            continue
+
+        bid_s = bid or ''
+        bid_l = bid_s.lower()
+        ver_s = ver or ''
+        ver_b = _base_version(ver_s)
+        nt = normalize_title(title or '')
+
+        if bid_s:
+            if ver_s:
+                _keep_min(by_bid_ver_exact, (bid_s, ver_s), img_pk)
+            if ver_b:
+                _keep_min(by_bid_ver_ci, (bid_l, ver_b), img_pk)
+            if nt:
+                _keep_min(by_bid_title, (bid_l, nt), img_pk)
+            if not _is_generic_bundle_id(bid_s):
+                _keep_min(by_bid_ci, bid_l, img_pk)
+        if nt and len(nt) >= 3 and ver_b:
+            _keep_min(by_title_ver, (nt, ver_b), img_pk)
+
+    resolved = []
+    still_missing = []
+
+    for img_pk in missing:
+        bid_s, ver_s, title_s = missing_meta.get(img_pk, ('', '', ''))
+        bid_l = bid_s.lower()
+        ver_b = _base_version(ver_s)
+        nt = normalize_title(title_s)
+        generic_bid = _is_generic_bundle_id(bid_s)
+
+        target_pk = None
+        reason = None
+
+        # 1. Explicit manual exception override
+        if bid_s and bid_s in EXCEPTIONS and EXCEPTIONS[bid_s] in valid_img_pks:
+            target_pk = EXCEPTIONS[bid_s]
+            reason = 'exception'
+        # 2. Exact (bundle_id, version)
+        elif bid_s and ver_s and (bid_s, ver_s) in by_bid_ver_exact and (not generic_bid or (bid_l, nt) in by_bid_title):
+            target_pk = by_bid_ver_exact[(bid_s, ver_s)]
+            reason = 'bundle_id+version'
+        # 3. Case-insensitive (bundle_id, base_version)
+        elif bid_l and ver_b and (bid_l, ver_b) in by_bid_ver_ci and (not generic_bid or (bid_l, nt) in by_bid_title):
+            target_pk = by_bid_ver_ci[(bid_l, ver_b)]
+            reason = 'bundle_id+base_version'
+        # 4. Same bundle_id + normalized title (safe for generic/template bundle IDs)
+        elif bid_l and nt and (bid_l, nt) in by_bid_title:
+            target_pk = by_bid_title[(bid_l, nt)]
+            reason = 'bundle_id+title'
+        # 5. Same real bundle_id (any version)
+        elif bid_l and not generic_bid and bid_l in by_bid_ci:
+            target_pk = by_bid_ci[bid_l]
+            reason = 'bundle_id'
+        # 6. Normalized title + base version (handles synthetic com.archive.* rows)
+        elif nt and len(nt) >= 3 and ver_b and (nt, ver_b) in by_title_ver:
+            target_pk = by_title_ver[(nt, ver_b)]
+            reason = 'title+version'
+
+        if target_pk is not None and target_pk != img_pk:
+            resolved.append((img_pk, target_pk, reason))
+        else:
+            still_missing.append(img_pk)
+
+    if resolved and not dry_run:
+        DB._db.executemany(
+            "UPDATE idx SET image_pk=? WHERE image_pk=?",
+            [(target_pk, img_pk) for img_pk, target_pk, _reason in resolved],
+        )
+        DB._db.commit()
+
+    return resolved, still_missing
+
+
 def fix_missing_images(DB: 'CacheDB'):
     missing = []
+    valid_img_pks = set()
     print("Checking for missing images...")
     # Only iterate over the unique master images (~58k)
     # We skip entries where done=4 because those are known to be broken/unfixable
@@ -575,6 +760,10 @@ def fix_missing_images(DB: 'CacheDB'):
                         except Exception:
                             pass
                         missing.append(img_pk)
+                    else:
+                        valid_img_pks.add(img_pk)
+                else:
+                    valid_img_pks.add(img_pk)
         checked += len(pks)
         if checked % 100 == 0 or checked == total:
             print(f"\rChecked {checked}/{total} unique images...", end="")
@@ -584,34 +773,47 @@ def fix_missing_images(DB: 'CacheDB'):
     if not missing:
         print("No missing or bad images found.")
     else:
-        print(f"Found {len(missing)} missing or bad unique images. Fixing...")
-        for pk in missing:
-            url = DB.getUrl(pk)
-            print(f"[{pk}] Fix unique image: {url}")
-            
-            # Get current state to handle retry logic
-            res = DB._db.execute("SELECT done FROM idx WHERE pk=?", [pk]).fetchone()
-            state = res[0] if res else 1
-            
-            success, img_pk = loadIpa(pk, url, overwrite=True, image_only=True)
-            
-            if success and img_pk != pk:
-                print(f"  [FIX] [{pk}] deduplicated to {img_pk}. Updating database...")
-                DB._db.execute("UPDATE idx SET image_pk=? WHERE image_pk=?", [img_pk, pk])
-                DB._db.commit()
-            
-            # Re-check disk path using the potentially updated img_pk
-            if not diskPath(img_pk, ".jpg").exists():
-                if state == 1:
-                    print(f"  [WARN] [{pk}] Still no image. Setting to retry state (done=2).")
-                    DB._db.execute("UPDATE idx SET done=2 WHERE image_pk=?", [img_pk])
+        print(f"Found {len(missing)} missing or bad unique images. Checking local database duplicates first...")
+        resolved, still_missing = resolve_local_missing_images(DB, missing, valid_img_pks)
+        if resolved:
+            counts = {}
+            for _old, _new, reason in resolved:
+                counts[reason] = counts.get(reason, 0) + 1
+            summary = ', '.join(f"{k}={v}" for k, v in sorted(counts.items()))
+            print(f"  [LOCAL] Reused existing DB icons for {len(resolved)} entries instantly ({summary}).")
+        missing = still_missing
+
+        if not missing:
+            print("All missing images were resolved locally from existing database icons!")
+        else:
+            print(f"Remaining {len(missing)} missing unique images not found in database. Fetching from URL...")
+            for pk in missing:
+                url = DB.getUrl(pk)
+                print(f"[{pk}] Fix unique image: {url}")
+                
+                # Get current state to handle retry logic
+                res = DB._db.execute("SELECT done FROM idx WHERE pk=?", [pk]).fetchone()
+                state = res[0] if res else 1
+                
+                success, img_pk = loadIpa(pk, url, overwrite=True, image_only=True)
+                
+                if success and img_pk != pk:
+                    print(f"  [FIX] [{pk}] deduplicated to {img_pk}. Updating database...")
+                    DB._db.execute("UPDATE idx SET image_pk=? WHERE image_pk=?", [img_pk, pk])
                     DB._db.commit()
-                else:
-                    print(f"  [ERROR] [{pk}] Still no image after retry. Marking as permanent error.")
-                    # Mark ALL entries sharing this image as permanent error
-                    uids = DB._db.execute("SELECT pk FROM idx WHERE image_pk=?", [img_pk]).fetchall()
-                    for (uid,) in uids:
-                        DB.setPermanentError(uid)
+                
+                # Re-check disk path using the potentially updated img_pk
+                if not diskPath(img_pk, ".jpg").exists():
+                    if state == 1:
+                        print(f"  [WARN] [{pk}] Still no image. Setting to retry state (done=2).")
+                        DB._db.execute("UPDATE idx SET done=2 WHERE image_pk=?", [img_pk])
+                        DB._db.commit()
+                    else:
+                        print(f"  [ERROR] [{pk}] Still no image after retry. Marking as permanent error.")
+                        # Mark ALL entries sharing this image as permanent error
+                        uids = DB._db.execute("SELECT pk FROM idx WHERE image_pk=?", [img_pk]).fetchall()
+                        for (uid,) in uids:
+                            DB.setPermanentError(uid)
     print("done.")
 
 
@@ -702,6 +904,9 @@ def prettify_title(title: str, bundle_id: str, path_name: str) -> str:
     
     if len(pretty) < 2 and bundle_id:
         pretty = str(bundle_id).split('.')[-1].title()
+    for word in BLOCKED_PLIST_WORDS:
+        if word in pretty:
+            pretty = ' '.join(pretty.replace(word, '').split())
     return pretty
 
 class CacheDB:
@@ -1617,6 +1822,9 @@ def _processIpaZip(uid: int, zip, basename, img_path, plist_path, image_only) ->
                 removed_ids = remove_wechat_app_ids(plist_path)
                 if removed_ids:
                     print(f'  [SANITIZED] removed {removed_ids} wx app ID value(s)')
+                removed_words = remove_blocked_plist_words(plist_path)
+                if removed_words:
+                    print(f'  [SANITIZED] removed {removed_words} blocked word occurrence(s)')
                 
                 # Deduplication check: if we already have this app's icon, don't download it again
                 if plist_path.exists():
