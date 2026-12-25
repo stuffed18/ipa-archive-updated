@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>BuildMachineOSBuild</key>
+	<string>10K549</string>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>en</string>
+	<key>CFBundleDisplayName</key>
+	<string>NAVIGON</string>
+	<key>CFBundleDocumentTypes</key>
+	<array/>
+	<key>CFBundleExecutable</key>
+	<string>NAVIGON</string>
+	<key>CFBundleIconFile</key>
+	<string>Icon.png</string>
+	<key>CFBundleIconFiles</key>
+	<array>
+		<string>Icon.png</string>
+		<string>Icon72.png</string>
+		<string>Icon@2x.png</string>
+	</array>
+	<key>CFBundleIdentifier</key>
+	<string>com.navigon.NavigonEurope</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>NAVIGON</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleResourceSpecification</key>
+	<string>ResourceRules.plist</string>
+	<key>CFBundleShortVersionString</key>
+	<string>2.0.2</string>
+	<key>CFBundleSignature</key>
+	<string>????</string>
+	<key>CFBundleSupportedPlatforms</key>
+	<array>
+		<string>iPhoneOS</string>
+	</array>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>com.navigon.navigon</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>navigon</string>
+				<string>navigonISL</string>
+				<string>navigonMLT</string>
+				<string>navigonMDA</string>
+				<string>navigonKOS</string>
+				<string>navigonUKR</string>
+				<string>navigonALB</string>
+				<string>navigonAND</string>
+				<string>navigonAUT</string>
+				<string>navigonBLR</string>
+				<string>navigonBEL</string>
+				<string>navigonBIH</string>
+				<string>navigonBGR</string>
+				<string>navigonHRV</string>
+				<string>navigonCZE</string>
+				<string>navigonDNK</string>
+				<string>navigonEST</string>
+				<string>navigonFIN</string>
+				<string>navigonFRA</string>
+				<string>navigonMKD</string>
+				<string>navigonDEU</string>
+				<string>navigonGIB</string>
+				<string>navigonGRC</string>
+				<string>navigonHUN</string>
+				<string>navigonIMN</string>
+				<string>navigonITA</string>
+				<string>navigonLVA</string>
+				<string>navigonLIE</string>
+				<string>navigonLTU</string>
+				<string>navigonLUX</string>
+				<string>navigonMCO</string>
+				<string>navigonMNE</string>
+				<string>navigonNLD</string>
+				<string>navigonNOR</string>
+				<string>navigonPOL</string>
+				<string>navigonPRT</string>
+				<string>navigonIRL</string>
+				<string>navigonROU</string>
+				<string>navigonSMR</string>
+				<string>navigonSRB</string>
+				<string>navigonSVK</string>
+				<string>navigonSVN</string>
+				<string>navigonESP</string>
+				<string>navigonSWE</string>
+				<string>navigonCHE</string>
+				<string>navigonGBR</string>
+				<string>navigonVAT</string>
+			</array>
+		</dict>
+	</array>
+	<key>CFBundleVersion</key>
+	<string>2.0.2</string>
+	<key>DTCompiler</key>
+	<string>com.apple.compilers.llvmgcc42</string>
+	<key>DTPlatformBuild</key>
+	<string>9A334</string>
+	<key>DTPlatformName</key>
+	<string>iphoneos</string>
+	<key>DTPlatformVersion</key>
+	<string>5.0</string>
+	<key>DTSDKBuild</key>
+	<string>9A334</string>
+	<key>DTSDKName</key>
+	<string>iphoneos5.0</string>
+	<key>DTXcode</key>
+	<string>0420</string>
+	<key>DTXcodeBuild</key>
+	<string>4C199</string>
+	<key>LSRequiresIPhoneOS</key>
+	<true/>
+	<key>MNAllowedMapSets</key>
+	<array>
+		<string>NAVIGON_IPHONE_MN7_FRESH_MAP_EU</string>
+		<string>MN7_EUROPE_MAPSET_EU40</string>
+	</array>
+	<key>MNBuildNumber</key>
+	<string>34</string>
+	<key>MNBuildTime</key>
+	<string>120207_171759</string>
+	<key>MNClientType</key>
+	<string>APPLE_EU_IPHONE</string>
+	<key>MNClientVersion</key>
+	<string>2.0</string>
+	<key>MNCredits</key>
+	<string>Andi G, Andrej K, Angela O, Bernd T, Christian M, Edvard A, Dominik H, Gabriel W, Gerhard M, Gerret V, Holger B, Jörn W, Johan-Till B, Johannes A, Marcus R, Markus W, Martin K, Razvan G, Sanja S &amp; Stefan G</string>
+	<key>MNDeviceIdPrefix</key>
+	<string>JA</string>
+	<key>MNDisableLS</key>
+	<false/>
+	<key>MNMapInfoString</key>
+	<string>IPHONE_MAP_EU44</string>
+	<key>MNPanoramaRegion</key>
+	<string>EU</string>
+	<key>MNProductInfoAppName</key>
+	<string>NAVIGON</string>
+	<key>MNProductInfoRegionName</key>
+	<string>Europe</string>
+	<key>MNSCRAvailable</key>
+	<true/>
+	<key>MNSoftwareInformation</key>
+	<array>
+		<dict>
+			<key>Name</key>
+			<string>Navigation software:</string>
+			<key>Value</key>
+			<string>Garmin Würzburg GmbH, Copyright © 2011</string>
+		</dict>
+		<dict>
+			<key>Name</key>
+			<string>Map data:</string>
+			<key>Value</key>
+			<string>NAVTEQ, Copyright © 2011</string>
+		</dict>
+		<dict>
+			<key>Name</key>
+			<string>Text-to-Speech technology:</string>
+			<key>Value</key>
+			<string>Nuance Inc., Copyright © 2011</string>
+		</dict>
+		<dict>
+			<key>Name</key>
+			<string>Twitter integration and iPad SplitView:</string>
+			<key>Value</key>
+			<string>includes "MGTwitterEngine" and "MGSplitViewController" code by Matt Gemmell (http://mattgemmell.com)</string>
+		</dict>
+		<dict>
+			<key>Name</key>
+			<string>
+All trademarks used are the property of their respective owners. We are not
+responsible for errors and misprints.</string>
+			<key>Value</key>
+			<string>We reserve the right to make design and technical changes.
+If you have any questions, please visit the Customer services area on our
+website at www.navigon.com</string>
+		</dict>
+	</array>
+	<key>MNSplashActivityIndicatorColor</key>
+	<string>ffffff</string>
+	<key>MNTeamMembers</key>
+	<string>Andi K, Andreas M, Bernd H, Christian S, Daniel W, Eva R, Nick K, Rene S, Volker K</string>
+	<key>MinimumOSVersion</key>
+	<string>4.3</string>
+	<key>NSHumanReadableCopyright</key>
+	<string>(c) 2011 Garmin Würzburg GmbH</string>
+	<key>NSMainNibFile</key>
+	<string>MainWindow</string>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>audio</string>
+		<string>location</string>
+	</array>
+	<key>UIDeviceFamily</key>
+	<array>
+		<integer>1</integer>
+		<integer>2</integer>
+	</array>
+	<key>UIFileSharingEnabled</key>
+	<false/>
+	<key>UIPrerenderedIcon</key>
+	<true/>
+	<key>UIStatusBarHidden</key>
+	<true/>
+	<key>UIStatusBarStyle</key>
+	<string>UIStatusBarStyleBlackOpaque</string>
+	<key>UISupportedInterfaceOrientations</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+		<string>UIInterfaceOrientationLandscapeLeft</string>
+		<string>UIInterfaceOrientationLandscapeRight</string>
+		<string>UIInterfaceOrientationPortraitUpsideDown</string>
+	</array>
+	<key>UTExportedTypeDeclarations</key>
+	<array/>
+	<key>UTImportedTypeDeclarations</key>
+	<array/>
+</dict>
+</plist>

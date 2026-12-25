@@ -1,0 +1,337 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>AdvItems</key>
+	<array>
+		<dict>
+			<key>appname</key>
+			<string>Myths&amp;Facts</string>
+			<key>id</key>
+			<string>321275418</string>
+			<key>image</key>
+			<string>mythsandfacts.png</string>
+		</dict>
+		<dict>
+			<key>appname</key>
+			<string>Bra Meter</string>
+			<key>id</key>
+			<string>327444084</string>
+			<key>image</key>
+			<string>bra-meter-icon.png</string>
+		</dict>
+	</array>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>English</string>
+	<key>CFBundleDisplayName</key>
+	<string>Do not press</string>
+	<key>CFBundleExecutable</key>
+	<string>RedButton</string>
+	<key>CFBundleIconFile</key>
+	<string>ico57.png</string>
+	<key>CFBundleIdentifier</key>
+	<string>com.yourcompany.RedButton</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>RedButton</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleResourceSpecification</key>
+	<string>ResourceRules.plist</string>
+	<key>CFBundleSignature</key>
+	<string>????</string>
+	<key>CFBundleSupportedPlatforms</key>
+	<array>
+		<string>iPhoneOS</string>
+	</array>
+	<key>CFBundleVersion</key>
+	<string>1.5</string>
+	<key>DTPlatformName</key>
+	<string>iphoneos</string>
+	<key>DTSDKName</key>
+	<string>iphoneos2.2</string>
+	<key>LSRequiresIPhoneOS</key>
+	<true/>
+	<key>Messages</key>
+	<array>
+		<string>DO NOT PRESS</string>
+		<string>*Ahem*
+DO NOT PRESS</string>
+		<string>... you pressed it again.
+		Okay punk, press it again.</string>
+		<string>Yeah, that's it.
+Come on, one more time.</string>
+		<string>Again.</string>
+		<string>Do it.</string>
+		<string>Okay, now you've had your fill.
+STOP CLICKING</string>
+		<string>You see, this is why
+we can't be friends.</string>
+		<string>You're just too selfish.</string>
+		<string>Grrr... now you've asked for it.
+Do NOT press THE BUTTON!</string>
+		<string>You seem to be immune to
+my mind control.</string>
+		<string>TIME FOR PLAN B.
+Press it! You know you want to.</string>
+		<string>Mhahahahahahaha! Now let's see
+how you press it! LOSER!</string>
+		<string>...this displeases me.</string>
+		<string>HAHA! I have replaced the button
+with this penguin. Now what are you
+going to do?</string>
+		<string>...I hate you.</string>
+		<string>In that "cut off your head with a 
+toothbrush" kind of way.</string>
+		<string>Quick! What's that behind you?!?!</string>
+		<string>Which one is it?
+Not so smart now, are ya?</string>
+		<string>You're a clever one.
+Time for Round 2.</string>
+		<string>HAHAHAHAHAHAHAHAHAHAHA!</string>
+		<string>Okay, Okay. You can press the button.
+I don't care.</string>
+		<string>No really, I don't care anymore.</string>
+		<string>In fact, I lost interest a while ago.</string>
+		<string>I'm doing this just to entertain you.</string>
+		<string>Really.</string>
+		<string>Do you like cartoons?</string>
+		<string>...and paint?</string>
+		<string>Cartoons and Paint?</string>
+		<string>Well you should.</string>
+		<string>Pick a colour.</string>
+		<string>Blue. Perfect.</string>
+		<string>Press the red button.</string>
+		<string>Press the blue button.</string>
+		<string>Press the green button.</string>
+		<string>See, you just can't trust me.
+Or can you?</string>
+		<string>You know, I'm glad we get
+to spend so much time together.</string>
+		<string>Doesn't it make you want to stop
+clicking big red buttons?</string>
+		<string>No seriously.</string>
+		<string>Look deep inside you.</string>
+		<string>Deeper.</string>
+		<string>DEEPER!!!</string>
+		<string>What if I told you that the next
+time you press the button, the world
+will explode?</string>
+		<string>See. You could have been
+dead right there.</string>
+		<string>And there.</string>
+		<string>You know, eventually
+I'll stop letting you get away with this.</string>
+		<string>The WORLD is going to explode
+and all you care about is pressing buttons.</string>
+		<string>Okay, this time the world will
+explode. I guarantee.</string>
+		<string>BOOM!
+You're dead.</string>
+		<string>That wasn't very smart now, was it?</string>
+		<string>Everyone's dead. Even you.</string>
+		<string>I'm not. I'm just text.</string>
+		<string>But you're dead.</string>
+		<string>Ha! Dead-face!</string>
+		<string>Stop clicking.</string>
+		<string>Have I ever told you how much I hate you?</string>
+		<string>Well I do.</string>
+		<string>I'm gonna start talking upside down
+if you click one more time.</string>
+		<string>HA! Can't read me now, can you?</string>
+		<string>What? You didn't want to read me anyway?</string>
+		<string>Well then, i'll show you!</string>
+		<string></string>
+		<string></string>
+		<string>You really are stubborn.</string>
+		<string>Stop clicking! Please...</string>
+		<string>Look, you've reduced me
+to begging. So please stop.</string>
+		<string>PLEASE!!!!!!!</string>
+		<string>I'll give you a nickle.</string>
+		<string>Dime?</string>
+		<string>Quarter?</string>
+		<string>Aww come on! Just stop!</string>
+		<string>That does it! Time to
+unleash my master plan!</string>
+		<string>Come on, try to catch it now!</string>
+		<string>All right...</string>
+		<string>Let's get funky!</string>
+		<string>I bet you're starting to wonder
+why you've been doing this
+for so long!</string>
+		<string>Jeez, all you've been doing is
+			clicking a red button.</string>
+		<string>How lame is that?</string>
+		<string>But there is a bonus to all this.</string>
+		<string>But it's a secret.
+So I can't tell you.</string>
+		<string>I got you going, didn't I?</string>
+		<string>You should've seen the look
+on your face! HAHA!</string>
+		<string>But seriously, there is a secret.
+There's been one the whole time.</string>
+		<string>You've been busy clicking away at
+this big red button...</string>
+		<string>...when all the while a little invisible
+button has watched your every move.</string>
+		<string>Bugagagagagahaha!</string>
+		<string>HAHAHA!</string>
+		<string>Bugagagagahaha!</string>
+		<string>Bugaga!</string>
+		<string>HAHA!</string>
+		<string>hehe!</string>
+		<string>lol</string>
+		<string>rofl</string>
+		<string>roflmao</string>
+		<string>roflmaoqwerty</string>
+		<string>and so on and so forth</string>
+		<string>...</string>
+		<string>*whistles*</string>
+		<string>Have you found it?</string>
+		<string>Look harder!
+It's right under you nose.</string>
+		<string>I know where it is.
+But I'll never tell.</string>
+		<string>Or mabybe I will...</string>
+		<string>But you gotta stop clicking the
+Big Red Button first!</string>
+		<string>Stop.</string>
+		<string>Now.</string>
+		<string>Fine, I wont't tell you
+the secret.</string>
+		<string>Go ahead. Try to find it yourself.
+You'll never find it.</string>
+		<string>Well you might... but the odds
+are against you.</string>
+		<string>~</string>
+		<string>What's your favorite letter?</string>
+		<string>Mine is the squiggly!</string>
+		<string>~</string>
+		<string>Haven't found it yet?</string>
+		<string>No?</string>
+		<string>Then stop clicking and I'll tell you.</string>
+		<string>You know what?</string>
+		<string>POOF! IT'S GONE!</string>
+		<string>Has anyone ever slapped you?</string>
+		<string>Cuz I will.</string>
+		<string>Really, I will.</string>
+		<string>It won't hurt though.</string>
+		<string>Cuz you're dead.</string>
+		<string>D-E-A-D</string>
+		<string>Rememder? You went and blew up
+the entire planet!</string>
+		<string>Thought I'd forget about that
+didn't you?</string>
+		<string>But an elephant never forgets!</string>
+		<string>...or somethimg along those lines.</string>
+		<string>You killed everyone.</string>
+		<string>Sikko.</string>
+		<string>What would your mother say?</string>
+		<string>That's right... feel bad.</string>
+		<string>The world is null and you're to blame.</string>
+		<string>I'd recommend suicide,
+but you're dead already.</string>
+		<string>So there's only one thing left
+that you can do...</string>
+		<string>Stop clicking the button.</string>
+		<string>Dude, you're dead.
+What are you gaining from this?</string>
+		<string>Okay, everytime you click, you
+get sent to a lower layer of hell.</string>
+		<string>Welcome to layer 2</string>
+		<string>3</string>
+		<string>4</string>
+		<string>5</string>
+		<string>6</string>
+		<string>7</string>
+		<string>8</string>
+		<string>9</string>
+		<string>BOOM!
+You've exploded Hell.</string>
+		<string>I hope you're happy.</string>
+		<string>Heavens gone too.
+That's how smooth you are.</string>
+		<string>No you're dead, and there's
+no heaven or hell.</string>
+		<string>How does it feel?
+You've condemned the world to limbo.</string>
+		<string>I once shot a man for being in limbo.</string>
+		<string>...or was he doing the limbo?</string>
+		<string>Meh, Tomato Tomahto</string>
+		<string>This is getting boring isn't it?</string>
+		<string>But you can't stop!</string>
+		<string>You want to end this.
+You want to leave... </string>
+		<string>But you can't!</string>
+		<string>You need to see if there's a pot of gold
+at the end of the rainbow!</string>
+		<string>But I've already told you how to
+find the pot of gold.</string>
+		<string>Follow the white rabbit.</string>
+		<string>...erm, button.</string>
+		<string>Remember the hidden button?</string>
+		<string>Or are you so self-centered you
+forgot about that too?</string>
+		<string>I could just keep you here all day
+if I wanted.</string>
+		<string>You're in my world now.</string>
+		<string>No matter how much you
+hate it, you have to press the button.</string>
+		<string>again...</string>
+		<string>and again...</string>
+		<string>and again.</string>
+		<string>You just keep hoping something
+good will come out of this.</string>
+		<string>Sure I could tell you if I wanted
+to, but I'm not gonna.</string>
+		<string>You've decided to keep clicking.
+So I'm gonna enjoy it.</string>
+		<string>I mean, there's nothing else to enjoy.</string>
+		<string>You blew it all up, remember?</string>
+		<string>You're probably wondering who I am...</string>
+		<string>Well, let me tell you a tale about myself.</string>
+		<string>One day I was walking home from 
+work and I saw a small little house.</string>
+		<string>I knocked on the door out of curiousity
+to see if anyone was home.</string>
+		<string>THE DOOR OPENED!</string>
+		<string>But no one was there.</string>
+		<string>I went inside to check it out
+and found nothing...</string>
+		<string>...nothing but a little cardboard box.</string>
+		<string>So I opened it.</string>
+		<string>Inside the box was a layer of
+foam protecting it's contents</string>
+		<string>I removed the foam and there it was...</string>
+		<string>...</string>
+		<string>... ...</string>
+		<string>ZZZZZzzzzz</string>
+		<string>zzzzzZZZZZzzzzz</string>
+		<string>ZZzZZzzZzzZZzZZ</string>
+		<string>Huh?</string>
+		<string>Oh! Right! The story!</string>
+		<string>So there I was, holding this
+little box in my hands.</string>
+		<string>The top was open and sitting
+inside was this...</string>
+		<string>Big Red Button.</string>
+		<string>And do you know what it said?</string>
+		<string>Oh, I'll tell you what it said.
+It said...</string>
+	</array>
+	<key>MinimumOSVersion</key>
+	<string>2.2</string>
+	<key>NSMainNibFile</key>
+	<string>MainWindow</string>
+	<key>SignerIdentity</key>
+	<string>Apple iPhone OS Application Signing</string>
+	<key>UIInterfaceOrientation</key>
+	<string>UIInterfaceOrientationLandscapeRight</string>
+	<key>UIPrerenderedIcon</key>
+	<true/>
+	<key>UIStatusBarHidden</key>
+	<true/>
+</dict>
+</plist>
